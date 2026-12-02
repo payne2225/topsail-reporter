@@ -1,5 +1,16 @@
 # Patch notes
 
+## 2026-12-02
+
+- Parked. `docs/HANDOFF.md` §0 now records the end of the run (Nov 14
+  the last edition), what stays switched on and why (the routine, dormant
+  until a Nov 2027 fire the gate turns away), and what went wrong late in
+  the run (the missed Nov 10 and Nov 12 texts, the home PC's Claude
+  sign-in lapsing Nov 10, Facebook signing the job out Nov 12). New §7:
+  Nate's idea of a public site that takes donations, minus the group's
+  specifics, with the feeds sorted into keep, check and drop and his four
+  open decisions. No code changed.
+
 ## 2026-11-09
 
 - Out of the grass now reads New Topsail Inlet (Nate: "go with NTI

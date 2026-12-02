@@ -6,27 +6,40 @@ to any session on any machine; §6 is the setup on a new one.
 
 ## 0. Resume point
 
-Rewritten at the end of every session. As of Thu 2026-11-05, 4:15 PM ET:
+Rewritten at the end of every session. As of Wed 2026-12-02:
 
-- **The run is live.** The Thu Nov 5 preview published both editions
-  (numbers 564ddaf, full 3d17327). Next: arrival day Fri Nov 6, then daily
-  to the last morning Sat Nov 14. The routine fires at 3:30 and 4:30 AM ET;
-  the Shortcuts text at 6:30.
-- **The Shortcuts are fixed.** The Nov 5 texts arrived as `.txt`
-  attachments; the fresh-string fix in `docs/SHORTCUT.md` (Text, Set
-  Variable `Message`, If "begins with" re-picked) worked on the fishing
-  shortcut, and the Island shortcut was rebuilt as a duplicate of it,
-  tested, and given its whole group (Nate, 4:15 PM); the old Island
-  shortcut is deleted and the fishing one has its full group back. The
-  Fri Nov 6 texts are the first real check of both.
-- **Latest work:** the 2026-11-05 entries in `docs/PATCH_NOTES.md` (the
-  texts now close "Click the link below for the Full Daily Topsail
-  Report:" with the link under it; the Shortcut fix; the Mac pickup
-  setup), then the 2026-11-04 ones (the restyle, the Day row, Our
-  favorites, the live pills, the phone fixes).
-- **Next:** after the Nov 14 edition, disable the routine (RemoteTrigger
-  update `{"enabled": false}` on the trigger in §3) and turn off both
-  Shortcut automations.
+- **The run is over and the project is parked.** All ten mornings
+  published (last: Sat Nov 14, numbers 87e2a64, full 41ff253). The next
+  idea is a public version that takes donations: §7, parked 2026-12-02
+  with four decisions open. Start there when this comes back.
+- **What is still switched on:**
+  - The routine (§3) is still enabled, on purpose: the public site may
+    reuse it. Its cron only matches Nov 5-14, so its next fire is
+    2027-11-05, and `gate.py` answers OFF to any date outside
+    `config.FIRST_EDITION`..`LAST_EDITION` (2026), so that fire writes
+    nothing. If the public site is dropped, disable it
+    (`{"enabled": false}`). When it comes back, move it from Fable 5.1 to
+    Opus 5.5 like every other routine (switched 2026-11-30).
+  - The three home-PC Facebook tasks ran their last check on Nov 14 and
+    have no next run.
+  - The two iPhone Shortcuts are on Nate's phone; he was told to delete
+    them unless the group texts stay (§7, decision 4).
+- **What went wrong late in the run** (none of it fixed in code, since
+  the run had ended):
+  - No 6:30 texts Tue Nov 10 and Thu Nov 12. The editions and
+    `text/*.txt` were live by 3:37 AM both days and GitHub was up, so
+    the fault was on the phone; the cause was never confirmed (Nate never
+    checked Notification Center).
+  - The `claude` CLI on the home PC lost its sign-in from Nov 10 4:15 PM
+    ("OAuth session expired and could not be refreshed" in the CLI
+    transcripts; `specials.log` only says "Claude unreachable"). Specials
+    fell back to the keyword filter, which let drink and event posts onto
+    the Nov 10-11 island pages; restaurant news skipped Nov 10-11.
+    It worked again when tested Nov 13 near noon.
+  - Facebook signed the job out Nov 12 11:15 AM. Nate did not sign back
+    in, so there were no specials or news Nov 12-14.
+- **Never answered:** the water heights Nate meant to check against Out
+  of the grass (2.0 ft on New Topsail Inlet stands).
 - **Open, no action yet:** NY Corner Deli and Margherita have no Facebook
   page found; Topsail Steamer and Seaview Pier hours could not be
   verified; Ocean's Edge has no reliable hours. The restaurant news
@@ -344,3 +357,36 @@ Mac) is only for changing it.
 5. Stays on the home PC: the `local/` Facebook jobs (Task Scheduler, the
    signed-in profile and the alert webhook under
    `%LOCALAPPDATA%\topsail-reporter`, never copied) and Playwright with them.
+
+## 7. Next idea: a public site with donations (parked 2026-12-02)
+
+Nate, 2026-11-16: "I kind of think I want to turn this whole thing into a
+public website that accepts donations. But we'll remove the hyper
+specifics about certain things like our fave restaurants, 2ft tide
+details, etc". Parked 2026-12-02 ("I dont want to work on this right
+now"); nothing is built.
+
+**Already in place:** the site is public on GitHub Pages, the repo is
+public, and the pages never carry reader names or trip framing (§2).
+
+**The feeds:**
+
+| Feed | For a site with a donate button |
+|---|---|
+| NOAA tides, NWS forecast, surf zone, marine and alerts, NDBC buoy | Public government data. Keep. |
+| Open-Meteo (sun, hourly wind, model waves) | Its free API is for non-commercial use; a donate button may count as commercial. Read its terms before launch: its paid plan, or drop it (sun times already have a local fallback, §5; hourly wind could come from the NWS gridpoint). |
+| Facebook specials and news (`local/`) | Drop. They run on Nate's personal login on the home PC (signed out Nov 12 during the run), and Facebook's terms bar automated collection. |
+
+**Comes out or gets general:** Our favorites and anything else picked
+for the group; Out of the grass and its 2 ft windows (become general
+tide windows, or go); anything that reads as written for one group.
+
+**Decisions, Nate's, unanswered (asked 2026-11-16):**
+
+1. Season: daily year-round, or spring through fall? Every morning is a
+   routine run on Nate's Claude usage.
+2. Who takes the donations: Nate personally (Ko-fi or Buy Me a Coffee,
+   no setup) or his software LLC (a Stripe Payment Link)? Either way they
+   are not tax-deductible, and the page must not say they are.
+3. Domain: buy one, or stay on payne2225.github.io?
+4. Keep the 6:30 group texts for the crew alongside the public site?
